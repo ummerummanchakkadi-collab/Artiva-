@@ -4,124 +4,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARTIVA | Creative World</title>
+<title>ARTIVA — My Little World</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Georgia, serif;
-  background: #fffdfb;
-  color: #37302f;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:#fffdfd;color:#50454c;
+ font-family:Georgia,serif;
 }
-header {
-  padding: 25px 20px;
-  text-align: center;
-  border-bottom: 1px solid #eee7e3;
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:22px 7%;
+ position:sticky;top:0;background:#fffdfdf2;
+ z-index:10;border-bottom:1px solid #f1e9ed;
 }
-.logo {
-  font-size: 34px;
-  letter-spacing: 8px;
-  font-weight: bold;
+.logo{font-size:27px;letter-spacing:7px;color:#806b78}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{
+ text-decoration:none;color:#776a72;
+ font:11px Arial;letter-spacing:1px;
 }
-nav { margin-top: 15px; }
-nav a {
-  color: #756762;
-  text-decoration: none;
-  margin: 0 12px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
+nav a:hover{color:#c28da8}
+.hero{
+ min-height:570px;display:flex;
+ align-items:center;justify-content:center;
+ text-align:center;padding:60px 20px;
+ background:radial-gradient(ellipse at 50% 45%,
+ #f5e9ef 0%,#fbf5f7 48%,#fffdfd 80%);
 }
-.hero {
-  text-align: center;
-  padding: 75px 20px;
-  background: #f8f2ef;
+.hero small,.eyebrow{
+ letter-spacing:4px;font-size:10px;color:#ad879b;
 }
-.hero h1 {
-  font-size: 43px;
-  font-weight: normal;
-  margin: 10px;
+.hero h1{
+ font-size:clamp(52px,11vw,100px);
+ font-weight:normal;letter-spacing:5px;
+ margin:28px 0;color:#786171;
 }
-.hero p {
-  color: #81716b;
-  line-height: 1.8;
+.hero p{line-height:2;color:#887984}
+.btn{
+ display:inline-block;margin-top:27px;
+ border:1px solid #b99bac;padding:14px 28px;
+ color:#806b78;text-decoration:none;
+ font:11px Arial;letter-spacing:2px;
+ transition:.3s;
 }
-.btn {
-  display: inline-block;
-  padding: 13px 28px;
-  background: #493b37;
-  color: white;
-  text-decoration: none;
-  margin-top: 20px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
+.btn:hover{background:#806b78;color:white}
+.sparkle{font-size:25px;color:#bd9aaf}
+.section{padding:85px 8%;text-align:center}
+h2{font-size:35px;font-weight:normal;margin:15px 0 20px}
+.description{
+ max-width:600px;margin:0 auto;
+ line-height:2;color:#93838e;font-size:14px;
 }
-section { padding: 50px 20px; text-align: center; }
-h2 { font-weight: normal; letter-spacing: 3px; }
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  max-width: 700px;
-  margin: 30px auto;
+.about-box{
+ max-width:800px;margin:35px auto;
+ display:grid;grid-template-columns:1fr 1fr;
+ background:#faf5f7;text-align:left;
 }
-.gallery img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
+.about-blank{
+ min-height:300px;display:flex;
+ align-items:center;justify-content:center;
+ border:1px dashed #d9c3d0;
+ color:#a68d9d;text-align:center;
+ padding:20px;
 }
-.about {
-  background: #f8f2ef;
-  line-height: 1.9;
+.about-text{padding:35px;line-height:2}
+.about-text h3{font-size:25px;font-weight:normal;margin-bottom:15px}
+.about-text p{font-size:14px;color:#867782;margin-bottom:12px}
+.interests{
+ display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;
 }
-footer {
-  text-align: center;
-  padding: 25px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  color: #887c77;
+.interests span{
+ padding:9px 14px;border-radius:30px;
+ background:#eee3e9;font-size:12px;
+}
+.gallery{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;max-width:850px;margin:40px auto;
+}
+.photo{
+ min-height:210px;background:#faf5f7;
+ border:1px dashed #d8c3d0;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:15px;color:#a58e9d;
+ transition:.3s;
+}
+.photo:hover{background:#f3e8ee;transform:translateY(-4px)}
+.photo span{font-size:12px;line-height:2}
+.game-area{
+ max-width:550px;margin:35px auto;
+ padding:30px 20px;background:#faf5f7;
+ border:1px solid #f0e6eb;
+}
+.game-info{
+ display:flex;justify-content:space-around;
+ font:13px Arial;margin-bottom:25px;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+.card{
+ aspect-ratio:1;background:#e9dce5;
+ border:0;border-radius:9px;
+ font-size:29px;cursor:pointer;
+ color:#fff;transition:.2s;
+}
+.card:hover{transform:scale(1.04)}
+.card.open,.card.matched{
+ background:#fff;border:1px solid #d8c0ce;
+ color:#806b78;
+}
+.card.matched{background:#eee5eb}
+.game-btn{
+ margin-top:25px;padding:12px 25px;
+ border:0;background:#806b78;color:white;
+ cursor:pointer;font:12px Arial;
+ letter-spacing:1px;
+}
+.result{margin-top:18px;font-size:14px;color:#846b7c}
+.secret{
+ background:#f7eff3;
+ padding:75px 20px;text-align:center;
+}
+.secret button{
+ border:1px solid #b99bac;background:transparent;
+ padding:14px 25px;color:#806b78;cursor:pointer;
+}
+#secretMessage{display:none;margin:25px auto;line-height:2}
+footer{
+ background:#f8f1f4;text-align:center;
+ padding:35px 15px;color:#8b7783;
+}
+footer .logo{margin-bottom:12px}
+@media(max-width:600px){
+ header{flex-direction:column;gap:17px}
+ nav{justify-content:center;gap:13px}
+ .about-box{grid-template-columns:1fr}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .photo{min-height:160px}
+ .section{padding:65px 6%}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">ARTIVA</div>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#gallery">GALLERY</a>
-    <a href="#about">ABOUT</a>
-  </nav>
+ <div class="logo">ARTIVA.</div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT ME</a>
+  <a href="#gallery">MY GALLERY</a>
+  <a href="#games">GAMES</a>
+ </nav>
 </header>
 
-<div class="hero" id="home">
-  <p>✧ A LITTLE WORLD OF CREATIVITY ✧</p>
-  <h1>Welcome to Artiva</h1>
-  <p>Where inspiration meets imagination.<br>
-  Discover beauty in every little detail.</p>
-  <a class="btn" href="#gallery">EXPLORE</a>
-</div>
-
-<section id="gallery">
-  <h2>THE GALLERY</h2>
-  <p>A collection of inspiration and beautiful ideas.</p>
-  <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500" alt="Flowers">
-    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500" alt="Scenery">
-    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500" alt="Art">
-    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500" alt="Nature">
-  </div>
+<section class="hero" id="home">
+ <div>
+  <div class="sparkle">✧ ･ﾟ</div>
+  <small>WELCOME TO MY LITTLE WORLD</small>
+  <h1>ARTIVA</h1>
+  <p>A place where imagination lives,<br>
+  creativity blooms and little moments matter.</p>
+  <a class="btn" href="#about">GET TO KNOW ME ↓</a>
+  <div class="sparkle" style="margin-top:35px">♡</div>
+ </div>
 </section>
 
-<section class="about" id="about">
-  <h2>ABOUT ARTIVA</h2>
-  <p>A creative space for art, aesthetics,<br>
-  inspiration and everything beautiful.</p>
-  <p>Made with creativity ♡</p>
+<section class="section" id="about">
+ <div class="eyebrow">BEHIND THE WEBSITE</div>
+ <h2>A little about me</h2>
+ <p class="description">
+  Every person has a world of their own.
+  Here's a little glimpse into mine.
+ </p>
+
+ <div class="about-box">
+  <div class="about-blank">
+   <span>♡<br><br>Your portrait or favourite<br>picture goes here.</span>
+  </div>
+  <div class="about-text">
+   <h3>Hello, I'm Ruman ♡</h3>
+   <p>
+    Welcome to my little corner of the internet.
+    I'm someone who loves creativity, beautiful
+    details and discovering new things.
+   </p>
+   <p>
+    This website is a collection of my ideas,
+    favourite things, memories and imagination.
+   </p>
+   <p>Still growing, still learning, still dreaming.</p>
+   <div class="interests">
+    <span>♡ Creativity</span>
+    <span>Flowers</span>
+    <span>Art</span>
+    <span>Dreaming</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="gallery" style="background:#fffafb">
+ <div class="eyebrow">MY PERSONAL COLLECTION</div>
+ <h2>Little pieces of my world</h2>
+ <p class="description">
+  My favourite pictures, memories and things
+  I find beautiful. This space is waiting for your photos.
+ </p>
+
+ <div class="gallery">
+  <div class="photo"><span>♡<br>Photo 01<br>Add your picture</span></div>
+  <div class="photo"><span>✧<br>Photo 02<br>Add your picture</span></div>
+  <div class="photo"><span>♡<br>Photo 03<br>Add your picture</span></div>
+  <div class="photo"><span>✿<br>Photo 04<br>Add your picture</span></div>
+  <div class="photo"><span>✧<br>Photo 05<br>Add your picture</span></div>
+  <div class="photo"><span>♡<br>Photo 06<br>Add your picture</span></div>
+ </div>
+</section>
+
+<section class="section" id="games">
+ <div class="eyebrow">A LITTLE BREAK</div>
+ <h2>Let's play a game!</h2>
+ <p class="description">
+  Find all six matching pairs. How good is your memory?
+ </p>
+
+ <div class="game-area">
+  <div class="game-info">
+   <span>Moves: <b id="moves">0</b></span>
+   <span>Pairs: <b id="pairs">0/6</b></span>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="result" id="result">Find the matching cards ♡</p>
+  <button class="game-btn" onclick="startGame()">RESTART GAME ↻</button>
+ </div>
+</section>
+
+<section class="secret">
+ <div class="eyebrow">PSSST... A LITTLE SECRET</div>
+ <h2>Your secret corner ♡</h2>
+ <p class="description">There's a little surprise waiting for you.</p>
+ <button onclick="showSecret()">OPEN MY SECRET ✧</button>
+ <div id="secretMessage">
+  You are creating your own story.<br>
+  Take your time. Beautiful things take time to bloom. 🌷
+ </div>
 </section>
 
 <footer>
-  © 2026 ARTIVA · Made with love
+ <div class="logo">ARTIVA.</div>
+ <p>A little world made with imagination ♡</p>
+ <p style="font:11px Arial;margin-top:18px">© 2026 ARTIVA · ALL RIGHTS RESERVED</p>
+ <p style="margin-top:18px"><a href="#home" style="color:#806b78">BACK TO TOP ↑</a></p>
 </footer>
+
+<script>
+let first=null,second=null,locked=false;
+let moves=0,pairs=0;
+const symbols=['🌷','🦋','🌙','⭐','🎀','🌸'];
+
+function startGame(){
+ first=null;second=null;locked=false;
+ moves=0;pairs=0;
+ document.getElementById('moves').textContent=0;
+ document.getElementById('pairs').textContent='0/6';
+ document.getElementById('result').textContent='Find the matching cards ♡';
+
+ let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
+ const area=document.getElementById('cards');
+ area.innerHTML='';
+
+ deck.forEach((symbol)=>{
+  const card=document.createElement('button');
+  card.className='card';
+  card.textContent='?';
+  card.dataset.symbol=symbol;
+  card.setAttribute('aria-label','Hidden card');
+  card.onclick=()=>flip(card);
+  area.appendChild(card);
+ });
+}
+
+function flip(card){
+ if(locked||card===first||card.classList.contains('matched')||
+ card.classList.contains('open'))return;
+
+ card.textContent=card.dataset.symbol;
+ card.classList.add('open');
+
+ if(!first){first=card;return}
+ second=card;
+ moves++;
+ document.getElementById('moves').textContent=moves;
+
+ if(first.dataset.symbol===second.dataset.symbol){
+  first.classList.add('matched');
+  second.classList.add('matched');
+  first.classList.remove('open');
+  second.classList.remove('open');
+  first=null;second=null;
+  pairs++;
+  document.getElementById('pairs').textContent=pairs+'/6';
+  if(pairs===6){
+   document.getElementById('result').textContent='You won! Beautiful memory! ♡';
+  }
+ }else{
+  locked=true;
+  setTimeout(()=>{
+   first.textContent='?';
+   second.textContent='?';
+   first.classList.remove('open');
+   second.classList.remove('open');
+   first=null;second=null;locked=false;
+  },850);
+ }
+}
+
+function showSecret(){
+ const msg=document.getElementById('secretMessage');
+ msg.style.display=msg.style.display==='block'?'none':'block';
+}
+startGame();
+</script>
 
 </body>
 </html>
+
+
